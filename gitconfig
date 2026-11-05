@@ -1,12 +1,14 @@
 [user]
-  name = Rafael Lima
-  email = contato@rafael.adm.br
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAYf6D20X8NGGQaIDRmO2KRhTydMUxopxVXWX/bPn6Px
+	name = Rafael Lima
+	email = contato@rafael.adm.br
+	signingkey = /Users/rafael/.ssh/id_ed25519.github.pub
 [gpg]
   format = ssh
 
 [gpg "ssh"]
-  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+	# ssh-keygen sem o agente do 1Password: assina só com a chave em disco
+	program = /Users/rafael/.local/bin/git-ssh-sign
+	allowedSignersFile = /Users/rafael/.ssh/allowed_signers
 
 [commit]
   gpgsign = true
@@ -51,3 +53,5 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://git.heroku.com"]
+	helper = !heroku git:credentials
