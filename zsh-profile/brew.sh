@@ -1,17 +1,14 @@
-if type brew &>/dev/null; then
-  FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-
-  autoload -Uz compinit
-  compinit
-fi
+# Caminhos fixos em /opt/homebrew: `brew --prefix` custava um processo do brew a cada shell.
+# compinit fica em completion.sh.
 
 export HOMEBREW_NO_ENV_HINTS=1
 export HOMEBREW_NO_INSECURE_REDIRECT=1
 export HOMEBREW_CASK_OPTS=--require-sha
 
-# libpq path provided by mise's postgres
+# Fórmulas keg-only que precisam estar no PATH
 export PATH="/opt/homebrew/opt/icu4c/bin:$PATH"
 export PATH="/opt/homebrew/opt/icu4c/sbin:$PATH"
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
 export LDFLAGS="-L/opt/homebrew/opt/readline/lib${LDFLAGS:+ $LDFLAGS}"

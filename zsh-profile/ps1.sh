@@ -1,5 +1,9 @@
 # https://github.com/MateiSirbu/zsh-prompt-git-info
 # Needs to install BlexMono NF from https://github.com/ryanoasis/nerd-fonts
+#
+# O prompt roda em todo shell de todo pane do herdr, então só o vcs_info chama o git.
+# Sem o gancho de arquivos não rastreados (era um `git status --porcelain` completo por prompt)
+# e o ícone da pasta reaproveita o resultado do vcs_info em vez de chamar `git rev-parse`.
 
 autoload -Uz vcs_info
 precmd () { vcs_info }
@@ -11,20 +15,12 @@ zstyle ':vcs_info:*' unstagedstr '*'
 zstyle ':vcs_info:*' stagedstr '+'
 zstyle ':vcs_info:*' formats $'\Uf418 %b%c%u \Uf417 %.7i '
 zstyle ':vcs_info:*' actionformats $'\Uf418 %b%c%u (%a) \Uf417 %.7i '
-zstyle ':vcs_info:git*+set-message:*' hooks git-untracked
-+vi-git-untracked(){
-    if [[ $(git rev-parse --is-inside-work-tree 2> /dev/null) == 'true' ]] && \
-        git status --porcelain | grep '??' &> /dev/null ; then
-        hook_com[staged]+='?'
-    fi
-}
 
 show_folder_glyph () {
-    if [ -d .git ] || (git rev-parse --git-dir > /dev/null 2>&1)
-    then
-        printf $'\ue5fb'; # it's a Git repository
+    if [[ -n $vcs_info_msg_0_ ]]; then
+        printf $''; # it's a Git repository
     else
-        printf $'\ue5ff'; # it isn't
+        printf $''; # it isn't
     fi
 }
 
